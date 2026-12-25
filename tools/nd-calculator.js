@@ -430,7 +430,7 @@
                   '</label>' +
                   '<label class="check-label">' +
                     '<input type="checkbox" id="chkSound" />' +
-                    '<span>Web Audio 提示音</span>' +
+                    '<span>每秒提示音</span>' +
                   '</label>' +
                 '</div>' +
                 '<div class="timer-controls">' +
@@ -553,12 +553,18 @@
       timer.lastTickTs = now;
       timer.remainingMs = Math.max(0, timer.remainingMs - dt);
 
-      // 末尾 3 秒蜂鸣提醒
+      // 每秒提示音（末尾 3 秒音调略高提醒即将结束）
       if (state.useSound) {
         var whole = Math.ceil(timer.remainingMs / 1000);
-        if (whole >= 1 && whole <= 3 && whole !== timer.lastBeepWholeSec && timer.phaseDurationMs >= 3000) {
+        if (whole >= 1 && whole !== timer.lastBeepWholeSec) {
           timer.lastBeepWholeSec = whole;
-          ctx.playTone(timer.phase === 'delay' ? 520 : 740, 80, 0.06);
+          if (timer.phase === 'delay') {
+            ctx.playTone(520, 70, 0.06);
+          } else if (whole <= 3) {
+            ctx.playTone(780, 85, 0.075);
+          } else {
+            ctx.playTone(600, 55, 0.05);
+          }
         }
       }
 
@@ -568,7 +574,7 @@
           timer.phase = 'running';
           timer.phaseDurationMs = timer.targetSeconds * 1000;
           timer.remainingMs = timer.targetSeconds * 1000;
-          timer.lastBeepWholeSec = null;
+          timer.lastBeepWholeSec = Math.ceil(timer.remainingMs / 1000);
           if (state.useSound) ctx.playTone(988, 180, 0.1);
           updateTimerUI();
           timer.rafId = requestAnimationFrame(tickTimer);
@@ -605,11 +611,13 @@
         timer.phase = 'delay';
         timer.phaseDurationMs = 3000;
         timer.remainingMs = 3000;
+        timer.lastBeepWholeSec = Math.ceil(timer.remainingMs / 1000);
         if (state.useSound) ctx.playTone(440, 90, 0.06);
       } else {
         timer.phase = 'running';
         timer.phaseDurationMs = timer.targetSeconds * 1000;
         timer.remainingMs = timer.targetSeconds * 1000;
+        timer.lastBeepWholeSec = Math.ceil(timer.remainingMs / 1000);
         if (state.useSound) ctx.playTone(880, 120, 0.08);
       }
       timer.lastTickTs = performance.now();
