@@ -350,7 +350,7 @@
     id: 'equiv',
     name: '等效焦距与视角',
     shortDesc: '画幅裁切 · 等效光圈',
-    category: '画幅器材',
+    category: '光学构图',
     homeDesc: '一键对比全画幅、中画幅、APS-C、M43、1 英寸及手机画幅的等效焦距、水平/对角视角与虚化等效光圈。',
     highlights: '视野框图解 · 8 画幅对比表 · 互换画幅',
     icon: '⬚',

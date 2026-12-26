@@ -345,7 +345,7 @@
     id: 'timelapse',
     name: '延时摄影计算',
     shortDesc: '间隔 · 张数 · 存储估算',
-    category: '延时视频',
+    category: '延时星空',
     homeDesc: '自由反推拍摄间隔、成片时长与总耗时，自动给出总拍摄张数、存储卡容量需求及 180° 动态模糊安全快门。',
     highlights: '双向反推 · 180° 快门 · 存储估算',
     icon: '◷',

@@ -595,6 +595,13 @@ code {
   margin-top: 2px;
 }
 
+.home-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
 .home-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -882,8 +889,16 @@ code {
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary:disabled {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-muted);
+  opacity: 0.7;
 }
 
 .btn-primary {
@@ -1698,6 +1713,106 @@ input[type="checkbox"]:checked::after {
   font-weight: 700;
 }
 
+/* ---------- EXIF 拖拽区与预览 ---------- */
+.drop-zone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s;
+}
+
+.drop-zone:hover,
+.drop-zone.is-dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.drop-zone-icon {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.drop-zone-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.drop-zone-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.exif-preview-box {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.exif-preview-box img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+  background: #000;
+}
+
+.exif-preview-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ---------- 色温色块与全屏参考卡 ---------- */
+.color-swatch-bar {
+  height: 18px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  margin: 2px 0 6px;
+}
+
+.light-preview-bar {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.screen-card-hint {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 12px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;
@@ -1730,6 +1845,12 @@ input[type="checkbox"]:checked::after {
 
   .drawer-header {
     display: flex;
+    position: sticky;
+    top: -16px;
+    z-index: 2;
+    background: var(--bg-elev);
+    padding: 14px 4px 12px;
+    margin: -16px -4px 8px;
   }
 
   .nav-backdrop {
@@ -1794,7 +1915,14 @@ input[type="checkbox"]:checked::after {
     margin-top: 6px;
   }
 
-  .home-grid {
+  .home-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.home-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }

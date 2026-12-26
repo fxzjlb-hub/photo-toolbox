@@ -1111,7 +1111,7 @@
     id: 'nd',
     name: 'ND 快门计算',
     shortDesc: '减光叠加 · B 门计时',
-    category: '慢门曝光',
+    category: '曝光测光',
     homeDesc: '计算单张或多片 ND / CPL 滤镜叠加后的曝光时间，支持光圈与 ISO 联动换算及高精度 B 门倒计时。',
     highlights: 'ND2–ND32000 · B 门计时 · 速查表',
     icon: '⏱',

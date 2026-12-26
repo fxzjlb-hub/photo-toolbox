@@ -1,30 +1,29 @@
 # 光影工具箱 · PhotoToolbox
 
-面向外拍与暗房场景的**纯静态摄影工具箱**。全站统一字体与暗房/强光双主题风格，无需构建工具与后端服务，双击 `index.html` 即可本地运行，也可直接部署至 GitHub Pages / Cloudflare Pages / Vercel。
+面向外拍与暗房场景的**纯静态摄影工具箱**。全站统一字体与暗房/强光双主题风格，无需构建工具与后端服务，双击 `index.html` 即可本地运行，也可一键部署至 Cloudflare Pages / GitHub Pages / Vercel。
 
 ## 目录结构
 
 ```text
 photo-toolbox/
-├── index.html                   # 应用外壳与静态脚本入口
-├── styles.css                   # 统一字体与暗房/强光双主题设计系统
+├── index.html                      # 应用外壳与静态脚本入口
+├── styles.css                      # 统一字体与暗房/强光双主题设计系统
 ├── core/
-│   ├── exposure-math.js         # 共享曝光与传感器画幅数学库
-│   └── app.js                   # 工具注册表、Hash 路由、主题与提示音
+│   ├── exposure-math.js            # 共享曝光与传感器画幅数学库
+│   └── app.js                      # 工具注册表、Hash 路由、移动端抽屉、提示音
 ├── tools/
-│   ├── home.js                  # 工具主页（陈列 5 款工具，点击即用）
-│   ├── nd-calculator.js         # 1. ND 滤镜快门速度计算器（含 B 门计时）
-│   ├── dof-calculator.js        # 2. 景深与超焦距计算器（DOF）
-│   ├── timelapse-calculator.js  # 3. 延时摄影参数计算器（Time-lapse）
-│   ├── astro-calculator.js      # 4. 星空曝光 500 法则 / NPF 计算器
-│   └── equiv-focal.js           # 5. 等效焦距 / 视角 / 等效光圈换算
+│   ├── home.js                     # 工具主页（分类筛选 + 12 工具卡片）
+│   ├── nd-calculator.js            # 1. ND 滤镜快门速度计算器（含每秒提示音 B 门计时）
+│   ├── dof-calculator.js           # 2. 景深与超焦距计算器（DOF）
+│   ├── timelapse-calculator.js     # 3. 延时摄影参数计算器（Time-lapse）
+│   ├── astro-calculator.js         # 4. 星空曝光 500 法则 / NPF 计算器
+│   ├── equiv-focal.js              # 5. 等效焦距 / 视角 / 等效光圈换算
+│   ├── reciprocity-calculator.js   # 6. 胶片倒易律失效计算器（11 款胶卷 + B 门计时）
+│   ├── ev-calculator.js            # 7. EV 曝光值与阳光十六法则换算器
+│   ├── flash-calculator.js         # 8. 闪光灯指数 GN 与布光计算器
+│   ├── storage-calculator.js       # 9. 视频码率 / 照片连拍与存储卡容量估算
+│   ├── exif-viewer.js              # 10. 本地 EXIF 查看器（JPG + ARW/CR2/CR3/NEF/RAF/DNG/ORF/RW2）
+│   ├── color-screen.js             # 11. 色温 Mired 滤镜换算 & 全屏灰卡/补光板
+│   └── skylight-link.js            # 12. 火烧云预测 · 星图查询（skylight.jlb9182.cc）
 └── README.md
 ```
-
-## 内置 5 款摄影工具
-
-1. **ND 快门计算**：多片 ND / CPL / VND 叠加、标称档位与光学标值切换、光圈/ISO 联动换算、高精度 B 门倒计时（含 3 秒准备延时与提示音）、常用组合收藏与速查表。
-2. **景深与超焦距（DOF）**：支持 8 种传感器画幅、焦距、光圈与对焦距离计算前后景深及超焦距，支持「一键设为超焦距」与可视化距离标尺。
-3. **延时摄影计算（Time-lapse）**：支持在拍摄间隔、拍摄总时长、目标成片时长之间三向反推，估算总张数、存储卡空间与 180° 安全快门，内置 5 种常见题材预设。
-4. **星空 NPF / 500 法则**：结合画幅、像素密度（像元间距）、焦距、光圈与天体赤纬计算精准 NPF 不拖线快门，对比 500 / 300 法则并估算星轨叠拍时长与张数。
-5. **等效焦距与视角**：任意两种画幅之间一键换算等效焦距、等效虚化光圈与水平/垂直/对角视角，附带同焦距视野取景框对比图与 8 画幅横向对照表。

@@ -344,7 +344,7 @@
     id: 'astro',
     name: '星空 NPF / 500 法则',
     shortDesc: '防拖线快门 · 星轨叠拍',
-    category: '星空摄影',
+    category: '延时星空',
     homeDesc: '基于画幅、像素密度、光圈与天体赤纬计算精准 NPF 不拖线快门，对比 500 / 300 法则并估算星轨叠拍张数。',
     highlights: 'NPF 精准算法 · 500 法则 · 星轨估算',
     icon: '✦',
